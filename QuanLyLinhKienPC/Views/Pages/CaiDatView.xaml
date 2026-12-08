@@ -1,0 +1,282 @@
+﻿<UserControl x:Class="QuanLyLinhKienPC.Views.Pages.CaiDatView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1090" d:DesignHeight="700"
+             Background="{StaticResource BrBg}">
+    <!-- Cài đặt (v2 mục 2.7, 7): chỉ Quản lý được vào -->
+    <TabControl Margin="16" Background="White">
+        <!-- ===== Thông tin cửa hàng in trên báo giá ===== -->
+        <TabItem Header="Cửa hàng">
+            <Grid Margin="20" HorizontalAlignment="Left" Width="720">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="170"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Tên cửa hàng" Style="{StaticResource Nhan}"/>
+                <TextBox x:Name="txtTenCuaHang" Grid.Column="1" Margin="0,4"/>
+                <TextBlock Grid.Row="1" Text="Địa chỉ" Style="{StaticResource Nhan}"/>
+                <TextBox x:Name="txtDiaChi" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
+                <TextBlock Grid.Row="2" Text="Số điện thoại" Style="{StaticResource Nhan}"/>
+                <TextBox x:Name="txtSDTCuaHang" Grid.Row="2" Grid.Column="1" Margin="0,4" MaxLength="10"
+                         PreviewTextInput="ChiNhapSo_PreviewTextInput" DataObject.Pasting="ChiDanSo_Pasting"
+                         ToolTip="Đúng 10 chữ số"/>
+                <TextBlock Grid.Row="3" Text="Logo" Style="{StaticResource Nhan}"/>
+                <Button x:Name="btnChonLogo" Grid.Row="3" Grid.Column="1" Content="Chọn logo..." HorizontalAlignment="Left"
+                        Margin="0,4" Click="btnChonLogo_Click"/>
+                <Border Grid.Row="0" Grid.RowSpan="4" Grid.Column="2" Margin="16,4,0,4" Background="#E2E8F0" CornerRadius="8" Height="140">
+                    <Grid>
+                        <TextBlock Text="Logo" Foreground="{StaticResource BrMuted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Image x:Name="imgLogo" Stretch="Uniform" Margin="8"/>
+                    </Grid>
+                </Border>
+                <Button x:Name="btnLuuCuaHang" Grid.Row="4" Grid.Column="1" Content="Lưu thông tin cửa hàng"
+                        Style="{StaticResource BtnChinh}" HorizontalAlignment="Left" Margin="0,16,0,0" Click="btnLuuCuaHang_Click"/>
+            </Grid>
+        </TabItem>
+
+        <!-- ===== Thông số tính toán ===== -->
+        <TabItem Header="Thông số tính toán">
+            <Grid Margin="20" HorizontalAlignment="Left" Width="640">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Thuế VAT mặc định (%)" Style="{StaticResource Nhan}"/>
+                <TextBox x:Name="txtVAT" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,6"/>
+
+                <TextBlock Grid.Row="2" Text="Mức Nâng cấp so với Khuyến nghị" Style="{StaticResource Nhan}"/>
+                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,6">
+                    <!-- v2 gốc: tỷ lệ Cao cấp 25–40%. Nhóm đổi (08/12): phương án Nâng cấp đắt hơn Khuyến nghị 20–30% -->
+                    <Slider x:Name="sldTyLeCaoCap" Width="220" Minimum="20" Maximum="30" TickFrequency="1"
+                            IsSnapToTickEnabled="True" TickPlacement="BottomRight" Value="30"/>
+                    <TextBlock Text="{Binding Value, ElementName=sldTyLeCaoCap, StringFormat={}{0:0}%}" Margin="12,0,0,0"
+                               VerticalAlignment="Center" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="3" Text="Hệ số dự phòng nguồn" Style="{StaticResource Nhan}"/>
+                <TextBox x:Name="txtHeSoNguon" Grid.Row="3" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,6"/>
+
+                <Button x:Name="btnLuuThongSo" Grid.Row="4" Grid.Column="1" Content="Lưu thông số" Style="{StaticResource BtnChinh}"
+                        HorizontalAlignment="Left" Margin="0,16,0,0" Click="btnLuuThongSo_Click"/>
+            </Grid>
+        </TabItem>
+
+        <!-- ===== Hồ sơ nhu cầu: sửa tỷ trọng + yêu cầu tối thiểu không cần sửa code ===== -->
+        <TabItem Header="Hồ sơ nhu cầu">
+            <Grid Margin="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="300"/>
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0">
+                    <Button x:Name="btnThemHoSo" DockPanel.Dock="Bottom" Content="+ Thêm hồ sơ" Margin="0,8,0,0" Click="btnThemHoSo_Click"/>
+                    <ListBox x:Name="lstHoSo" DisplayMemberPath="TenHoSo" SelectionChanged="lstHoSo_SelectionChanged"/>
+                </DockPanel>
+
+                <!-- Yêu cầu tối thiểu (bảng 3.1b) -->
+                <Grid Grid.Column="2" VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Tên hồ sơ" Style="{StaticResource Nhan}"/>
+                    <TextBox x:Name="txtTenHoSo" Grid.Column="1" Margin="0,4"/>
+                    <TextBlock Grid.Row="1" Text="Phần mềm tiêu biểu" Style="{StaticResource Nhan}"/>
+                    <TextBox x:Name="txtMoTaHoSo" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
+                    <CheckBox x:Name="chkCanVGARoi" Grid.Row="2" Grid.Column="1" Content="Cần VGA rời" Margin="0,8"/>
+                    <TextBlock Grid.Row="3" Text="RAM tối thiểu (GB)" Style="{StaticResource Nhan}"/>
+                    <TextBox x:Name="txtRAMToiThieu" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
+                    <TextBlock Grid.Row="4" Text="SSD tối thiểu (GB)" Style="{StaticResource Nhan}"/>
+                    <TextBox x:Name="txtSSDToiThieu" Grid.Row="4" Grid.Column="1" Margin="0,4"/>
+                    <TextBlock Grid.Row="5" Text="Điểm CPU tối thiểu" Style="{StaticResource Nhan}"/>
+                    <TextBox x:Name="txtDiemCPU" Grid.Row="5" Grid.Column="1" Margin="0,4"/>
+                    <TextBlock Grid.Row="6" Text="Điểm VGA tối thiểu" Style="{StaticResource Nhan}"/>
+                    <TextBox x:Name="txtDiemVGA" Grid.Row="6" Grid.Column="1" Margin="0,4"/>
+                    <Button x:Name="btnLuuHoSo" Grid.Row="7" Grid.Column="1" Content="Lưu hồ sơ" Style="{StaticResource BtnChinh}"
+                            HorizontalAlignment="Left" Margin="0,14,0,0" Click="btnLuuHoSo_Click"/>
+                </Grid>
+
+                <!-- Tỷ trọng ngân sách (bảng 3.1a). Tổng phải = 100 -->
+                <DockPanel Grid.Column="4">
+                    <TextBlock DockPanel.Dock="Top" Text="Tỷ trọng ngân sách (%)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="txtTongTyLe" DockPanel.Dock="Bottom" Text="Tổng: 100%" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                    <DataGrid x:Name="dgTyTrong" CellEditEnding="dgTyTrong_CellEditEnding">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nhóm" Binding="{Binding TenNhom}" IsReadOnly="True" Width="Auto"/>
+                            <DataGridTextColumn Header="Tỷ lệ % ✎" Binding="{Binding TyLe}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- ===== Phần mềm khách hay dùng (bảng PhanMem, bổ sung từ PCManagement) ===== -->
+        <TabItem Header="Phần mềm">
+            <DockPanel Margin="16">
+                <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Style="{StaticResource GhiChu}" Margin="0,0,0,10"
+                           Text="Ở màn Tư vấn, tick phần mềm khách dùng thì yêu cầu của hồ sơ được nâng lên: mỗi tiêu chí lấy mức cao nhất giữa hồ sơ và các phần mềm. Sửa trực tiếp trong bảng (điểm CPU/VGA theo thang 0–100 như cột Điểm hiệu năng của linh kiện)."/>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="btnThemPhanMem" Content="+ Thêm phần mềm" Style="{StaticResource BtnChinh}" Margin="0,0,8,0" Click="btnThemPhanMem_Click"/>
+                    <Button x:Name="btnXoaPhanMem" Content="Xóa phần mềm" Style="{StaticResource BtnNguyHiem}" Click="btnXoaPhanMem_Click"/>
+                </StackPanel>
+                <DataGrid x:Name="dgPhanMem">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Mã" Binding="{Binding MaPM}" Width="Auto"/>
+                        <DataGridTextColumn Header="Tên phần mềm" Binding="{Binding TenPM}" Width="Auto"/>
+                        <DataGridCheckBoxColumn Header="Cần VGA rời" Binding="{Binding CanVGARoi}" Width="Auto"/>
+                        <DataGridTextColumn Header="RAM tối thiểu (GB)" Binding="{Binding RAMToiThieuGB}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                        <DataGridTextColumn Header="SSD tối thiểu (GB)" Binding="{Binding SSDToiThieuGB}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                        <DataGridTextColumn Header="Điểm CPU tối thiểu" Binding="{Binding DiemCPUToiThieu}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                        <DataGridTextColumn Header="Điểm VGA tối thiểu" Binding="{Binding DiemVGAToiThieu}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                        <DataGridTextColumn Header="VRAM tối thiểu (GB)" Binding="{Binding VRAMToiThieuGB}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+
+        <!-- ===== Tài khoản người dùng ===== -->
+        <TabItem Header="Tài khoản">
+            <Grid Margin="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
+                <DataGrid x:Name="dgTaiKhoan" IsReadOnly="True" SelectionChanged="dgTaiKhoan_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Tên đăng nhập" Binding="{Binding TenDangNhap}" Width="Auto"/>
+                        <DataGridTextColumn Header="Họ tên" Binding="{Binding HoTen}" Width="Auto"/>
+                        <DataGridTextColumn Header="Vai trò" Binding="{Binding VaiTro}" Width="Auto"/>
+                        <DataGridCheckBoxColumn Header="Hoạt động" Binding="{Binding DangHoatDong}" Width="Auto"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Tên đăng nhập" Style="{StaticResource Nhan}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtTenDN" Margin="0,0,0,10"/>
+                    <TextBlock Text="Họ tên" Style="{StaticResource Nhan}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtHoTenND" Margin="0,0,0,10"/>
+                    <TextBlock Text="Vai trò" Style="{StaticResource Nhan}" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="cboVaiTro" Margin="0,0,0,10"/>
+                    <TextBlock Text="Mật khẩu (khi thêm / đặt lại)" Style="{StaticResource Nhan}" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="pwdMatKhau" Margin="0,0,0,14"/>
+                    <Button x:Name="btnThemTK" Content="+ Thêm tài khoản" Style="{StaticResource BtnChinh}" Margin="0,0,0,8" Click="btnThemTK_Click"/>
+                    <Button x:Name="btnKhoaTK" Content="Khóa / Mở khóa" Margin="0,0,0,8" Click="btnKhoaTK_Click"/>
+                    <Button x:Name="btnDatLaiMK" Content="Đặt lại mật khẩu" Margin="0,0,0,8" Click="btnDatLaiMK_Click"/>
+                    <Button x:Name="btnXoaTK" Content="Xóa tài khoản" Style="{StaticResource BtnNguyHiem}" Click="btnXoaTK_Click"/>
+                    <TextBlock Style="{StaticResource GhiChu}" Margin="0,12,0,0" FontSize="12"
+                               Text="Tài khoản bị khóa không đăng nhập được nhưng vẫn giữ để truy vết báo giá cũ. Chỉ xóa được tài khoản chưa lập báo giá nào (giả định)."/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- ===== Xóa dữ liệu (giả định: v2 không mô tả, nhóm tự thêm) ===== -->
+        <TabItem Header="Xóa dữ liệu">
+            <StackPanel Margin="20" HorizontalAlignment="Left" MaxWidth="720">
+                <TextBlock Text="Dọn dữ liệu cũ" Style="{StaticResource TieuDe}" Margin="0,0,0,6"/>
+                <TextBlock Style="{StaticResource GhiChu}" Margin="0,0,0,16"
+                           Text="(giả định) Mô tả v2 không có chức năng này. Nên sao lưu trước khi xóa."/>
+
+                <!-- 1. Lịch sử giá -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="1. Lịch sử giá" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Xóa lịch sử giá trước ngày" Style="{StaticResource Nhan}"/>
+                            <DatePicker x:Name="dpXoaLichSuGia" Width="150" Margin="0,0,12,0"/>
+                            <Button x:Name="btnXoaLichSuGia" Content="Xóa" Style="{StaticResource BtnNguyHiem}" Click="btnXoaLichSuGia_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. Báo giá hết hạn -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="2. Báo giá đã hết hạn" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Xóa báo giá Hết hạn có ngày báo giá trước" Style="{StaticResource Nhan}"/>
+                            <DatePicker x:Name="dpXoaBaoGia" Width="150" Margin="0,0,12,0"/>
+                            <Button x:Name="btnXoaBaoGiaHetHan" Content="Xóa" Style="{StaticResource BtnNguyHiem}" Click="btnXoaBaoGiaHetHan_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. Linh kiện mới nhập từ file nhưng chưa dùng -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="3. Linh kiện nhập từ file chưa bổ sung thông tin" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <DockPanel>
+                            <Button x:Name="btnXoaLKChuaPhanNhom" DockPanel.Dock="Right" Content="Xóa" Style="{StaticResource BtnNguyHiem}"
+                                    Margin="12,0,0,0" Click="btnXoaLKChuaPhanNhom_Click"/>
+                            <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"
+                                       Text="Xóa các linh kiện đang ẩn, chưa có nhóm và chưa nằm trong báo giá nào (thường do nhập nhầm file)."/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 4. Xóa toàn bộ dữ liệu giao dịch -->
+                <Border Style="{StaticResource Card}" BorderBrush="{StaticResource BrErr}">
+                    <StackPanel>
+                        <TextBlock Text="4. Xóa toàn bộ dữ liệu giao dịch" FontWeight="SemiBold" Foreground="{StaticResource BrErr}" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                                   Text="Xóa tất cả báo giá và lịch sử giá (giữ nguyên danh mục linh kiện, hồ sơ nhu cầu, tài khoản, cài đặt). Gõ chữ XOA vào ô bên dưới để mở khóa nút."/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtGoXacNhan" Width="120" Margin="0,0,12,0" TextChanged="txtGoXacNhan_TextChanged"/>
+                            <Button x:Name="btnXoaToanBo" Content="Xóa toàn bộ" Style="{StaticResource BtnNguyHiem}" IsEnabled="False"
+                                    Click="btnXoaToanBo_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <TextBlock x:Name="txtKetQuaXoa" Margin="0,14,0,0" Foreground="{StaticResource BrOk}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </StackPanel>
+        </TabItem>
+
+        <!-- ===== Sao lưu (mở rộng) ===== -->
+        <TabItem x:Name="tabSaoLuu" Header="Sao lưu">
+            <StackPanel Margin="20" HorizontalAlignment="Left" MaxWidth="640">
+                <TextBlock Text="Sao lưu và phục hồi" Style="{StaticResource TieuDe}" Margin="0,0,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                           Text="Sao lưu: ghi toàn bộ dữ liệu (linh kiện, lịch sử giá, báo giá, hồ sơ nhu cầu, phần mềm, tài khoản, nhà phân phối, nhật ký nhập, cài đặt) dạng JSON cùng thư mục ảnh vào một file .zip."/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,16"
+                           Text="Phục hồi: thay toàn bộ dữ liệu bằng nội dung file .zip. Trước khi phục hồi, dữ liệu hiện tại được tự sao lưu vào %AppData%\QuanLyLinhKienPC\SaoLuuTuDong. Phục hồi xong phải đăng nhập lại."/>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="btnSaoLuu" Content="Sao lưu..." Style="{StaticResource BtnChinh}" Margin="0,0,8,0" Click="btnSaoLuu_Click"/>
+                    <Button x:Name="btnPhucHoi" Content="Phục hồi..." Click="btnPhucHoi_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="txtLanSaoLuuCuoi" Style="{StaticResource GhiChu}" Margin="0,14,0,0"/>
+                <TextBlock x:Name="txtKetQuaSaoLuu" Style="{StaticResource GhiChu}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</UserControl>

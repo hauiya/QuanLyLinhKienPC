@@ -1,0 +1,69 @@
+﻿<Window x:Class="QuanLyLinhKienPC.Views.DangNhapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Đăng nhập - Quản lý &amp; đề xuất linh kiện PC"
+        Width="440" Height="560" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="14"
+        Background="{StaticResource BrBg}"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Dải tiêu đề -->
+        <Border Grid.Row="0" Background="{StaticResource BrNav}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource IconFont}" FontSize="40"
+                           Foreground="White" HorizontalAlignment="Center"/>
+                <TextBlock Text="QUẢN LÝ &amp; ĐỀ XUẤT LINH KIỆN PC" Foreground="White" FontSize="17"
+                           FontWeight="SemiBold" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+                <TextBlock Text="Đồ án Lập trình Windows - Nhóm 3" Foreground="#94A3B8"
+                           HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Khung đăng nhập -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="32,24,32,24" Padding="24">
+            <StackPanel>
+                <TextBlock Text="Đăng nhập" Style="{StaticResource TieuDe}" Margin="0,0,0,16"/>
+
+                <TextBlock Text="Tên đăng nhập" Style="{StaticResource Nhan}" Margin="0,0,0,4"/>
+                <TextBox x:Name="txtTenDangNhap" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Mật khẩu" Style="{StaticResource Nhan}" Margin="0,0,0,4"/>
+                <Grid Margin="0,0,0,8">
+                    <PasswordBox x:Name="pwdMatKhau"/>
+                    <!-- TextBox hiện mật khẩu dạng chữ khi tick "Hiện mật khẩu" -->
+                    <TextBox x:Name="txtMatKhauHien" Visibility="Collapsed"/>
+                </Grid>
+                <CheckBox x:Name="chkHienMatKhau" Content="Hiện mật khẩu" Margin="0,0,0,8"
+                          Checked="chkHienMatKhau_Changed" Unchecked="chkHienMatKhau_Changed"/>
+
+                <!-- Thông báo lỗi khi sai (v2 mục 7) -->
+                <TextBlock x:Name="txtLoi" Foreground="{StaticResource BrErr}" TextWrapping="Wrap"
+                           MinHeight="20" Margin="0,0,0,8"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="btnDangNhap" Grid.Column="0" Content="Đăng nhập" IsDefault="True"
+                            Style="{StaticResource BtnChinh}" Click="btnDangNhap_Click"/>
+                    <Button x:Name="btnThoat" Grid.Column="2" Content="Thoát" IsCancel="True"
+                            Click="btnThoat_Click"/>
+                </Grid>
+
+                <TextBlock Style="{StaticResource GhiChu}" Margin="0,14,0,0" FontSize="12"
+                           Text="(giả định) Tài khoản mẫu: quanly / 123456 (Quản lý), nhanvien / 123456 (Nhân viên), nv_cu / 123456 (đã khóa)."/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

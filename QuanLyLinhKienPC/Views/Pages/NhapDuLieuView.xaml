@@ -1,0 +1,182 @@
+﻿<UserControl x:Class="QuanLyLinhKienPC.Views.Pages.NhapDuLieuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1090" d:DesignHeight="700"
+             Background="{StaticResource BrBg}">
+    <!-- Trình hướng dẫn 5 bước nhập bảng giá nhà phân phối (v2 mục 4, phần mở rộng) -->
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Thanh bước ===== -->
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <UniformGrid x:Name="pnlBuoc" Rows="1">
+                <TextBlock Text="1. Chọn file" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBlock Text="2. Ánh xạ cột" HorizontalAlignment="Center"/>
+                <TextBlock Text="3. Ghép dữ liệu" HorizontalAlignment="Center"/>
+                <TextBlock Text="4. Xem trước" HorizontalAlignment="Center"/>
+                <TextBlock Text="5. Ghi vào CSDL" HorizontalAlignment="Center"/>
+            </UniformGrid>
+        </Border>
+
+        <!-- ===== Nội dung từng bước: TabControl (ẩn tiêu đề tab khi chạy, Designer vẫn bấm qua lại được) ===== -->
+        <TabControl x:Name="tabBuoc" Grid.Row="1" Background="White">
+            <!-- Bước 1 -->
+            <TabItem Header="Bước 1">
+                <DockPanel Margin="16">
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="260"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Nhà phân phối" Style="{StaticResource Nhan}"/>
+                        <ComboBox x:Name="cboNhaPhanPhoi" Grid.Column="1" IsEditable="True"/>
+                        <TextBlock Grid.Column="3" Text="File (.xlsx / .csv)" Style="{StaticResource Nhan}"/>
+                        <TextBox x:Name="txtDuongDan" Grid.Column="4" IsReadOnly="True"/>
+                        <Button x:Name="btnChonFile" Grid.Column="5" Content="Chọn file..." Margin="8,0,0,0" Click="btnChonFile_Click"/>
+                    </Grid>
+                    <!-- Nhật ký các lần nhập (bảng LanNhapFile, bổ sung từ PCManagement) -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <TextBlock Text="Lịch sử các lần nhập" Style="{StaticResource Nhan}" Margin="0,0,0,6"/>
+                        <DataGrid x:Name="dgLanNhap" IsReadOnly="True" MaxHeight="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Thời gian" Binding="{Binding ThoiGian, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="Auto"/>
+                                <DataGridTextColumn Header="Nhà phân phối" Binding="{Binding NhaPhanPhoi}" Width="Auto"/>
+                                <DataGridTextColumn Header="File" Binding="{Binding TenFile}" Width="Auto"/>
+                                <DataGridTextColumn Header="Người nhập" Binding="{Binding NguoiNhap}" Width="Auto"/>
+                                <DataGridTextColumn Header="Mới" Binding="{Binding SoDongMoi}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                                <DataGridTextColumn Header="Đổi giá" Binding="{Binding SoDongDoiGia}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                                <DataGridTextColumn Header="Lỗi" Binding="{Binding SoDongLoi}" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="20 dòng đầu của file:" Style="{StaticResource Nhan}" Margin="0,0,0,6"/>
+                    <DataGrid x:Name="dgXemFile" AutoGenerateColumns="True" IsReadOnly="True"/>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Bước 2 -->
+            <TabItem Header="Bước 2">
+                <StackPanel Margin="16" MaxWidth="560" HorizontalAlignment="Left">
+                    <TextBlock Text="Chỉ định cột nào trong file là part number, tên, giá, bảo hành." Margin="0,0,0,14"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Cột Part number *" Style="{StaticResource Nhan}"/>
+                        <ComboBox x:Name="cboCotPartNumber" Grid.Column="1" Margin="0,4"/>
+                        <TextBlock Grid.Row="1" Text="Cột Tên sản phẩm" Style="{StaticResource Nhan}"/>
+                        <ComboBox x:Name="cboCotTen" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
+                        <TextBlock Grid.Row="2" Text="Cột Giá *" Style="{StaticResource Nhan}"/>
+                        <ComboBox x:Name="cboCotGia" Grid.Row="2" Grid.Column="1" Margin="0,4"/>
+                        <TextBlock Grid.Row="3" Text="Cột Bảo hành" Style="{StaticResource Nhan}"/>
+                        <ComboBox x:Name="cboCotBaoHanh" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
+                    </Grid>
+                    <CheckBox x:Name="chkLuuAnhXa" Content="Lưu cách ánh xạ cho nhà phân phối này (lần sau tự điền)"
+                              IsChecked="True" Margin="0,14,0,0"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Bước 3 -->
+            <TabItem Header="Bước 3">
+                <DockPanel Margin="16">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Mỗi dòng được ghép với linh kiện hiện có theo part number. Không khớp = linh kiện mới."
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="txtKetQuaGhep" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <DataGrid x:Name="dgGhep" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Dòng" Binding="{Binding Dong}" Width="Auto"/>
+                            <DataGridTextColumn Header="Part number" Binding="{Binding PartNumber}" Width="Auto"/>
+                            <DataGridTextColumn Header="Tên trong file" Binding="{Binding Ten}" Width="Auto"/>
+                            <DataGridTextColumn Header="Khớp với mã" Binding="{Binding MaLKKhop}" Width="Auto"/>
+                            <DataGridTextColumn Header="Kết quả ghép" Binding="{Binding Nhom}" Width="Auto"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Bước 4 -->
+            <TabItem Header="Bước 4">
+                <DockPanel Margin="16">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Xem nhóm" Style="{StaticResource Nhan}"/>
+                        <ComboBox x:Name="cboNhomXemTruoc" Width="160" SelectionChanged="cboNhomXemTruoc_SelectionChanged"/>
+                        <TextBlock Text="  Thay đổi giá trên 20% được tô đỏ. Bỏ tick những dòng không muốn ghi."
+                                   Style="{StaticResource GhiChu}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <!-- Chọn nhanh (bổ sung từ PCManagement) -->
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="btnChonDoiGia" Content="Chọn mọi dòng đổi giá" Margin="0,0,8,0" Click="btnChonDoiGia_Click"/>
+                        <Button x:Name="btnChonMoi" Content="Chọn mọi dòng mới" Margin="0,0,8,0" Click="btnChonMoi_Click"/>
+                        <Button x:Name="btnBoChonHet" Content="Bỏ chọn hết" Click="btnBoChonHet_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="dgXemTruoc">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding VuotNguong}" Value="True">
+                                        <Setter Property="Background" Value="#FEE2E2"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Nhom}" Value="Lỗi">
+                                        <Setter Property="Foreground" Value="{StaticResource BrMuted}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Chọn" Binding="{Binding Chon, UpdateSourceTrigger=PropertyChanged}" Width="Auto"/>
+                            <DataGridTextColumn Header="Nhóm" Binding="{Binding Nhom}" IsReadOnly="True" Width="Auto"/>
+                            <DataGridTextColumn Header="Part number" Binding="{Binding PartNumber}" IsReadOnly="True" Width="Auto"/>
+                            <DataGridTextColumn Header="Tên" Binding="{Binding Ten}" IsReadOnly="True" Width="Auto"/>
+                            <DataGridTextColumn Header="Giá cũ" Binding="{Binding GiaCu, StringFormat={}{0:N0}}" IsReadOnly="True" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                            <DataGridTextColumn Header="Giá mới" Binding="{Binding GiaMoi, StringFormat={}{0:N0}}" IsReadOnly="True" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                            <DataGridTextColumn Header="% thay đổi" Binding="{Binding PhanTram, StringFormat={}{0:+0.0;-0.0;0}%}" IsReadOnly="True" Width="Auto" ElementStyle="{StaticResource CotSo}"/>
+                            <DataGridTextColumn Header="Lỗi" Binding="{Binding Loi}" IsReadOnly="True" Width="Auto"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Bước 5 -->
+            <TabItem Header="Bước 5">
+                <StackPanel Margin="16" HorizontalAlignment="Left" MaxWidth="640">
+                    <TextBlock x:Name="txtTomTat" Text="Tóm tắt các dòng sẽ ghi" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <TextBlock Style="{StaticResource GhiChu}" Margin="0,0,0,14"
+                               Text="Ghi trong một transaction: cập nhật giá, ghi lịch sử giá, lưu nhật ký lần nhập. Linh kiện mới được tạo ở trạng thái ẩn, cần bổ sung nhóm và thông số trước khi dùng cho đề xuất."/>
+                    <Button x:Name="btnGhi" Content="Ghi vào cơ sở dữ liệu" Style="{StaticResource BtnChinh}"
+                            HorizontalAlignment="Left" Click="btnGhi_Click"/>
+                    <ProgressBar x:Name="pbGhi" Height="8" Margin="0,14,0,0" Visibility="Collapsed"/>
+                    <TextBlock x:Name="txtKetQuaGhi" Margin="0,14,0,0" TextWrapping="Wrap" Foreground="{StaticResource BrOk}" FontWeight="SemiBold"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- ===== Nút điều hướng wizard ===== -->
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
+            <Button x:Name="btnHuy" Content="Làm lại từ đầu" DockPanel.Dock="Left" Click="btnHuy_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnQuayLai" Content="← Quay lại" Margin="0,0,8,0" Click="btnQuayLai_Click"/>
+                <Button x:Name="btnTiepTuc" Content="Tiếp tục →" Style="{StaticResource BtnChinh}" Click="btnTiepTuc_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

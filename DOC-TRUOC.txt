@@ -1,0 +1,7 @@
+﻿QUAN LY & DE XUAT LINH KIEN PC - Nhom 3 (ban bo sung tinh nang PCManagement, 08/12/2026)
+
+Cach chay: nhap dup QuanLyLinhKienPC.exe (Windows 10/11 64-bit). Khong can cai .NET.
+Giu thu muc MauNhap canh file .exe (file bang gia mau cho man Nhap du lieu).
+Tai khoan mau: quanly / 123456 (Quan ly), nhanvien / 123456 (Nhan vien).
+Du lieu nam trong bo nho, tat app la mat (dung Cai dat -> Sao luu de luu ra file .zip).
+Lan dau mo, Windows SmartScreen co the canh bao vi file chua ky so: bam "More info" -> "Run anyway".

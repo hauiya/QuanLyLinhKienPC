@@ -1,0 +1,42 @@
+﻿<Window x:Class="QuanLyLinhKienPC.Views.Dialogs.ChonLinhKienWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Chọn linh kiện" Width="760" Height="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="14" Background="{StaticResource BrBg}">
+    <!-- Hộp thoại dùng chung: đổi linh kiện ở Tư vấn, thêm màn hình/phụ kiện ở Báo giá -->
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock x:Name="txtTieuDe" Text="Chọn linh kiện" Style="{StaticResource TieuDe}" Margin="0,0,0,10"/>
+            <DockPanel>
+                <TextBlock Text="Tìm theo tên / mã" Style="{StaticResource Nhan}"/>
+                <CheckBox x:Name="chkHienTatCa" DockPanel.Dock="Right" Margin="12,0,0,0" Visibility="Collapsed"
+                          Content="Hiện cả món không tương thích" Checked="Loc_Changed" Unchecked="Loc_Changed"/>
+                <TextBox x:Name="txtTim" TextChanged="Loc_Changed"/>
+            </DockPanel>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="btnBoChon" Content="Bỏ món của nhóm này" Style="{StaticResource BtnNguyHiem}"
+                    Margin="0,0,8,0" Click="btnBoChon_Click"/>
+            <Button x:Name="btnChon" Content="Chọn" Style="{StaticResource BtnChinh}" IsDefault="True"
+                    Margin="0,0,8,0" MinWidth="90" Click="btnChon_Click"/>
+            <Button Content="Hủy" IsCancel="True" MinWidth="90"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgDanhSach" IsReadOnly="True" MouseDoubleClick="dgDanhSach_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Mã" Binding="{Binding MaLK}" Width="Auto"/>
+                <DataGridTextColumn Header="Tên linh kiện" Binding="{Binding TenLK}" Width="Auto"/>
+                <DataGridTextColumn Header="Hãng" Binding="{Binding MaHang}" Width="Auto"/>
+                <DataGridTextColumn Header="Giá bán" Binding="{Binding GiaBan, StringFormat={}{0:N0}}" Width="Auto"
+                                    ElementStyle="{StaticResource CotSo}"/>
+                <DataGridTextColumn Header="Tồn" Binding="{Binding SoLuongTon}" Width="Auto"
+                                    ElementStyle="{StaticResource CotSo}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

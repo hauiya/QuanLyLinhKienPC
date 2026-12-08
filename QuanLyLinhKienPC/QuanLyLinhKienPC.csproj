@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET 8 (LTS): mở được bằng Visual Studio 2022 (17.8+) trở lên.
+         Mô tả v2 ghi .NET 10: nếu nhóm dùng Visual Studio 2026 thì đổi thành net10.0-windows -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>QuanLyLinhKienPC</RootNamespace>
+    <AssemblyName>QuanLyLinhKienPC</AssemblyName>
+    <!-- Chỉ để build thử được trên máy không phải Windows; trên Windows không ảnh hưởng gì -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="MauNhap\bao-gia-npp-mau.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

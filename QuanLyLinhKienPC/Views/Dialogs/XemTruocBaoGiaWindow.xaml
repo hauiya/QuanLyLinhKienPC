@@ -1,0 +1,24 @@
+﻿<Window x:Class="QuanLyLinhKienPC.Views.Dialogs.XemTruocBaoGiaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Xem trước bản in báo giá" Width="900" Height="760"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="14"
+        Background="#CBD5E1">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" Padding="12,8" BorderBrush="{StaticResource BrBorder}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="btnIn" Content="In / Lưu PDF..." Style="{StaticResource BtnChinh}" Margin="0,0,8,0" Click="btnIn_Click"/>
+                    <Button Content="Đóng" IsCancel="True" Click="btnDong_Click"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource GhiChu}" VerticalAlignment="Center"
+                           Text="Bấm &quot;In / Lưu PDF...&quot; rồi chọn máy in &quot;Microsoft Print to PDF&quot; để lưu thành file PDF."/>
+            </DockPanel>
+        </Border>
+        <!-- Nội dung báo giá được dựng bằng FlowDocument trong code-behind -->
+        <FlowDocumentScrollViewer x:Name="viewer" Margin="24" Background="White"/>
+    </DockPanel>
+</Window>
