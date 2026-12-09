@@ -4,31 +4,25 @@
 
 ## Hình ảnh ứng dụng
 
-<!-- Sau khi chụp màn hình, thêm ảnh vào thư mục docs/images và bỏ comment các dòng bên dưới. -->
-
-<!--
 ### Màn hình đăng nhập
 
-![Màn hình đăng nhập](docs/images/dang-nhap.png)
+![Màn hình đăng nhập](images/dang-nhap.png)
 
 ### Trang tổng quan
 
-![Trang tổng quan](docs/images/tong-quan.png)
+![Trang tổng quan](images/tong-quan.png)
 
 ### Tư vấn cấu hình
 
-![Tư vấn cấu hình](docs/images/tu-van-cau-hinh.png)
+![Tư vấn cấu hình](images/tu-van-cau-hinh.png)
 
 ### Quản lý linh kiện
 
-![Quản lý linh kiện](docs/images/danh-muc.png)
+![Quản lý linh kiện](images/danh-muc.png)
 
 ### Tạo báo giá
 
-![Tạo báo giá](docs/images/bao-gia.png)
--->
-
-> Các ảnh giao diện sẽ được hiển thị ở README sau khi các file PNG được thêm vào `docs/images/`.
+![Tạo báo giá](images/bao-gia.png)
 
 ## Tính năng
 
@@ -109,18 +103,6 @@ Xem thêm tài liệu:
 
 - [Hướng dẫn sử dụng và đối chiếu chức năng](HUONG-DAN.md)
 - [Ghi chú trước khi chạy](DOC-TRUOC.txt)
-
-## Thêm ảnh vào README
-
-1. Chụp ảnh các màn hình của ứng dụng.
-2. Tạo thư mục `docs/images/` nếu chưa có.
-3. Lưu ảnh PNG theo tên:
-   - `dang-nhap.png`
-   - `tong-quan.png`
-   - `tu-van-cau-hinh.png`
-   - `danh-muc.png`
-   - `bao-gia.png`
-4. Trong phần **Hình ảnh ứng dụng**, bỏ các dấu `<!--` và `-->` để hiển thị ảnh.
 
 ## Ghi chú
 
